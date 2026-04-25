@@ -1,0 +1,14 @@
+# Keep this repository metadata-only. Public release binaries belong on
+# GitHub Release assets, not in git history.
+*
+!.gitignore
+!.gitattributes
+!README.md
+!LICENSE
+!SECURITY.md
+!.github/
+!.github/**
+!docs/
+!docs/**
+!metadata/
+!metadata/**

@@ -1,0 +1,9 @@
+* text=auto
+
+# Public release assets must not be committed to this repository.
+*.zip -diff
+*.tar -diff
+*.tar.gz -diff
+*.tgz -diff
+*.pkg -diff
+*.dmg -diff

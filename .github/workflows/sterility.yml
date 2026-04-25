@@ -1,0 +1,113 @@
+name: Sterility
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate_tracked_tree:
+    name: Validate sterile tracked tree
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate tracked contents
+        shell: python
+        run: |
+          from __future__ import annotations
+
+          import subprocess
+          from pathlib import Path, PurePosixPath
+
+          allowed_root_files = {
+              ".gitattributes",
+              ".gitignore",
+              "LICENSE",
+              "README.md",
+              "SECURITY.md",
+          }
+          allowed_root_dirs = {".github", "docs", "metadata"}
+          disallowed_parts = {
+              ".git",
+              ".idea",
+              ".vscode",
+              "archive",
+              "build",
+              "dist",
+              "keys",
+              "native-host-swift",
+              "node_modules",
+              "release-bundle",
+              "release-out",
+              "scripts",
+              "server",
+              "src",
+              "tests",
+              "vendor",
+          }
+          disallowed_suffixes = (
+              ".7z",
+              ".app",
+              ".c",
+              ".cc",
+              ".cpp",
+              ".crx",
+              ".dmg",
+              ".env",
+              ".go",
+              ".h",
+              ".js",
+              ".jsx",
+              ".mjs",
+              ".pkg",
+              ".py",
+              ".sh",
+              ".swift",
+              ".tar",
+              ".tar.gz",
+              ".tgz",
+              ".ts",
+              ".tsx",
+              ".wasm",
+              ".zip",
+          )
+
+          output = subprocess.check_output(["git", "ls-files", "-z"])
+          tracked = [entry.decode("utf-8") for entry in output.split(b"\0") if entry]
+          if not tracked:
+              raise SystemExit("Repository has no tracked files")
+
+          violations = []
+          for name in tracked:
+              path = PurePosixPath(name)
+              root = path.parts[0]
+              lowered = name.lower()
+              if any(part in disallowed_parts for part in path.parts):
+                  violations.append(f"{name}: disallowed path component")
+                  continue
+              if root not in allowed_root_files and root not in allowed_root_dirs:
+                  violations.append(f"{name}: root path is outside metadata allowlist")
+                  continue
+              if lowered.endswith(disallowed_suffixes):
+                  violations.append(f"{name}: source, binary, or archive suffix is not allowed")
+                  continue
+              file_path = Path(name)
+              if file_path.stat().st_size > 1_000_000:
+                  violations.append(f"{name}: metadata file is unexpectedly large")
+                  continue
+              if b"\0" in file_path.read_bytes()[:8192]:
+                  violations.append(f"{name}: binary content is not allowed")
+
+          if violations:
+              raise SystemExit("Sterility check failed:\n- " + "\n- ".join(violations))
+
+          print("Sterile tracked tree:")
+          for name in tracked:
+              print(f"- {name}")
