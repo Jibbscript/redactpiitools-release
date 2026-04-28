@@ -15,6 +15,12 @@ Each public release may attach only:
 
 The internal native-host handoff tarball is intentionally not a public release asset.
 
+## macOS Early Access Install
+
+Unsigned macOS Apple Silicon native-host releases use Finder and Installer.app. If macOS blocks the package, follow the Privacy & Security exception flow in the canonical guide:
+
+- [Unsigned Native Host Install Guide](docs/unsigned-native-host-install.md)
+
 ## Repository Policy
 
 Tracked files in this repository are limited to public metadata and policy files. Do not commit product source code, build outputs, packaged binaries, signing materials, private provenance, workspace dumps, or source-bearing archives.
