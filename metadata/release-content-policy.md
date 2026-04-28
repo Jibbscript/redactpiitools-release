@@ -13,6 +13,8 @@ Allowed tracked content:
 - `docs/**` public release-consumer documentation
 - `metadata/**` public release policy and metadata
 
+For unsigned macOS Apple Silicon Early Access releases, `docs/unsigned-native-host-install.md` is the canonical public install document. It is tracked documentation, not a GitHub Release asset.
+
 Disallowed tracked content:
 
 - ICUP source code or copied build scripts
