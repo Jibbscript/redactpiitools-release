@@ -2,7 +2,7 @@
 
 This repository is the public artifact distribution surface for RedactPIITool Chrome.
 
-The private ICUP repository remains the build, signing, notarization, and release orchestration control plane. Public GitHub Releases are created here so GitHub's automatic source archives contain only this sterile metadata-only repository, never ICUP source code.
+Public GitHub Relases contain installation artifacts and metadata, never source code.
 
 ## Public Release Assets
 
@@ -12,8 +12,6 @@ Each public release may attach only:
 - `PrivacyGuard-native-host-X.Y.Z-macos-arm64.pkg` or `PrivacyGuard-native-host-X.Y.Z-macos-arm64-unsigned.pkg`
 - `bundle-manifest.json`
 - `SHA256SUMS.txt`
-
-The internal native-host handoff tarball is intentionally not a public release asset.
 
 ## macOS Early Access Install
 
