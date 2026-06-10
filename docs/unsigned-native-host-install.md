@@ -26,7 +26,9 @@ The package contains an ad-hoc signed native-host binary and is not Apple notari
 
 Install the Chrome extension from the Chrome Web Store:
 
-<https://chromewebstore.google.com/detail/privacyguard/ncmfgfeipmcjibfmeglbmhoogfflabhh>
+TBA - V2 PIIRedact model release soon !
+
+Please refer to Repository Releases for current ALPHA Release installation steps.
 
 ## Verify The Install
 
